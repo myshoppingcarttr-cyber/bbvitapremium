@@ -95,6 +95,19 @@ p{margin:0 0 1em;max-width:68ch}
 .bolum-bas{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
 .bolum-bas p{color:var(--ink-2);margin:0}
 .kagit{background:var(--paper)}
+
+/* Salon fotoğrafları */
+#salon-turu{scroll-margin-top:88px}
+.salon-tur-baglanti{margin-top:18px}
+.salon-turu-secim:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.salon-turu-secim button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--plum);font:600 .94rem var(--sans);cursor:pointer}
+.salon-turu-secim button:hover{border-color:var(--plum)}
+.salon-turu-secim button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--paper)}
+.salon-turu-secim button:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+.salon-turu-fotograflar{display:grid;gap:16px}
+.salon-turu-fotograflar figure{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--sand)}
+.salon-turu-fotograflar img{display:block;width:100%;height:clamp(240px,62vw,540px);object-fit:contain}
+.salon-turu-fotograflar figcaption{padding:12px 16px;background:var(--paper);color:var(--ink-2);font-size:.94rem}
 .koyu{background:var(--plum);color:var(--plum-ink)}
 .koyu h2,.koyu h3{color:#fff}
 .koyu h2 em{color:var(--gold-soft)}

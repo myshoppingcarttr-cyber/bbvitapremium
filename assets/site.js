@@ -139,4 +139,23 @@
     };
     $("#yGit").addEventListener("click", function () { bolgeSec(enYuk === "boyun" ? "boyun" : enYuk); harita.scrollIntoView({ behavior: "smooth" }); });
   }
+  var salonTuru = document.querySelector("[data-salon-turu]");
+  if (salonTuru) {
+    var salonSecimi = salonTuru.querySelector(".salon-turu-secim");
+    var salonDugmeleri = salonSecimi.querySelectorAll("button");
+    var salonFotograflari = salonTuru.querySelectorAll("figure");
+    var salonFotografiGoster = function (dugme) {
+      salonDugmeleri.forEach(function (secim) {
+        secim.setAttribute("aria-pressed", String(secim === dugme));
+      });
+      salonFotograflari.forEach(function (fotograf) {
+        fotograf.hidden = fotograf.id !== dugme.getAttribute("aria-controls");
+      });
+    };
+    salonDugmeleri.forEach(function (dugme) {
+      dugme.addEventListener("click", function () { salonFotografiGoster(dugme); });
+    });
+    salonFotografiGoster(salonDugmeleri[0]);
+    salonSecimi.hidden = false;
+  }
 })();
