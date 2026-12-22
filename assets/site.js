@@ -2,9 +2,26 @@
 (function () {
   "use strict";
   var WA = "905432090392";
+  var landingParams = new URLSearchParams(window.location.search);
+  var fromGoogleAd = ["gclid", "gbraid", "wbraid"].some(function (name) {
+    return Boolean(landingParams.get(name));
+  });
   function wa(m) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(m); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Only add the channel to the editable WhatsApp draft. Do not forward click identifiers.
+  if (fromGoogleAd) {
+    $$('a[href^="https://wa.me/' + WA + '"]').forEach(function (link) {
+      if (link.id === "sGonder") return;
+      var booking = new URL(link.href);
+      if (booking.pathname !== "/" + WA) return;
+      var message = booking.searchParams.get("text");
+      if (!message) return;
+      booking.searchParams.set("text", message + " Google reklamınızdan geldim.");
+      link.href = booking.toString();
+    });
+  }
 
   // üst bar
   var ust = $(".ust");
