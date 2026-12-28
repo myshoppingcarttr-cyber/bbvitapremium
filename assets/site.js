@@ -23,6 +23,47 @@
     });
   }
 
+  // Düğme sayacı: çerez yok, kişisel bilgi yok. ?sayac=bizim bu cihazı sayım dışı bırakır, ?sayac=ac geri alır.
+  try {
+    var SAYAC = "https://dijitabela-sunucu.tailc24b89.ts.net/bbv-sayac";
+    var no = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 12) + "00000000"; };
+    var secim = landingParams.get("sayac");
+    if (secim === "bizim") localStorage.setItem("bbvBizim", "1");
+    if (secim === "ac") localStorage.removeItem("bbvBizim");
+    if (fromGoogleAd) sessionStorage.setItem("bbvReklam", "1");
+    var ziyaret = sessionStorage.getItem("bbvZiyaret");
+    var yeniZiyaret = !ziyaret;
+    if (yeniZiyaret) { ziyaret = no(); sessionStorage.setItem("bbvZiyaret", ziyaret); }
+    var kuyruk = function () { try { return JSON.parse(localStorage.getItem("bbvKuyruk")) || []; } catch (e) { return []; } };
+    var yolla = function (olay) {
+      return fetch(SAYAC, { method: "POST", body: JSON.stringify(olay), keepalive: true, credentials: "omit", referrerPolicy: "no-referrer" })
+        .then(function (c) { if (c.status >= 500 || c.status === 429) throw new Error("sayac"); });
+    };
+    // Önce kuyruğa yazılır, sunucu alınca silinir: bağlantı koparsa sonraki açılışta yeniden gider.
+    var gonder = function (olay) {
+      yolla(olay).then(function () {
+        localStorage.setItem("bbvKuyruk", JSON.stringify(kuyruk().filter(function (x) { return x.i !== olay.i; })));
+      }).catch(function () {});
+    };
+    var say = function (tur) {
+      var olay = { tur: tur, i: no(), z: ziyaret, t: Date.now(), s: location.pathname, r: sessionStorage.getItem("bbvReklam") ? 1 : 0,
+        d: localStorage.getItem("bbvBizim") || navigator.webdriver ? 1 : 0 };
+      localStorage.setItem("bbvKuyruk", JSON.stringify(kuyruk().concat(olay).slice(-20)));
+      gonder(olay);
+    };
+    kuyruk().forEach(gonder);
+    if (yeniZiyaret) say("giris");
+    document.addEventListener("click", function (e) {
+      var a = e.isTrusted && e.target.closest && e.target.closest("a[href]");
+      if (!a) return;
+      try {
+        if (a.protocol === "tel:") say("arama");
+        else if (a.hostname === "wa.me") say("whatsapp");
+        else if (/(^|\.)google\.com$/.test(a.hostname) && a.pathname.indexOf("/maps/dir") === 0) say("yol");
+      } catch (hata) {}
+    }, true);
+  } catch (hata) {}
+
   // üst bar
   var ust = $(".ust");
   if (ust) {
