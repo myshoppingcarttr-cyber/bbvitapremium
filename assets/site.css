@@ -315,9 +315,10 @@ p{margin:0 0 1em;max-width:68ch}
   .vitrin{display:none}
   .yan,.yuk{position:static}
   .ilgili{grid-template-columns:1fr 1fr}
-  .cubuk-mobil{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -10px 30px -20px rgba(33,19,42,.4)}
+  .cubuk-mobil{display:grid;grid-template-columns:1.7fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -10px 30px -20px rgba(33,19,42,.4)}
   .cubuk-mobil a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.82rem;color:var(--plum)}
-  .cubuk-mobil a.wa{background:var(--wa);color:#fff}
+  .cubuk-mobil a.ara{background:var(--plum);color:#fff;font-size:1rem;flex-direction:row;gap:9px}
+  .cubuk-mobil a.wa{color:var(--wa)}
   .cubuk-mobil svg{width:20px;height:20px}
   body{padding-bottom:76px}
 }
