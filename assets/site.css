@@ -445,3 +445,8 @@ h2{font-variant-numeric:lining-nums}
   .foto-hero .btn-cizgi{min-height:50px}
   .bolum{padding:60px 0}
 }
+
+/* dört süreli fiyat listesi */
+.fiyatlar.dortlu{grid-template-columns:1fr 1fr}
+.fiyatlar.dortlu .tutar{margin-top:14px;white-space:nowrap}
+@media (max-width:620px){.fiyatlar.dortlu{gap:12px}.fiyatlar.dortlu .fiyat{padding:20px 16px}.fiyatlar.dortlu .tutar{font-size:2.1rem}}
